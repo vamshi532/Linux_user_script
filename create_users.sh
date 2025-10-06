@@ -22,7 +22,7 @@ PASSWORD_FILE="$SECURE_DIR/user_passwords.csv"
 
 # --- Check root privileges ---
 if [[ $EUID -ne 0 ]]; then
-  echo "❌ Please run as root." >&2
+  echo "Please run as root." >&2
   exit 1
 fi
 
@@ -34,7 +34,7 @@ if [[ -z "$INPUT_FILE" ]]; then
 fi
 
 if [[ ! -f "$INPUT_FILE" ]]; then
-  echo "❌ Input file not found: $INPUT_FILE"
+  echo "Input file not found: $INPUT_FILE"
   exit 1
 fi
 
@@ -71,7 +71,7 @@ while IFS=';' read -r username groups; do
 
   # --- Create user ---
   if id "$username" &>/dev/null; then
-    echo "⚠️ User $username already exists. Skipping creation." | tee -a "$LOG_FILE"
+    echo "User $username already exists. Skipping creation." | tee -a "$LOG_FILE"
   else
     useradd -m -g "$username" -s /bin/bash "$username"
     echo "User $username created with home directory /home/$username" >> "$LOG_FILE"
@@ -107,5 +107,5 @@ while IFS=';' read -r username groups; do
 
 done < "$INPUT_FILE"
 
-echo "✅ User creation process completed successfully!" | tee -a "$LOG_FILE"
+echo "User creation process completed successfully!" | tee -a "$LOG_FILE"
 
